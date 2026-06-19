@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Memory Echoes</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+    <main>
+        <section class="composer">
+            <div class="brand">
+                <span>Memory Echoes</span>
+                <span id="clock">wartet auf deinen Text</span>
+            </div>
+            <h1>Schreib auf, was passiert ist. Die Seite verwandelt es in Farbe und Klang.</h1>
+            <p class="sub">Sie funktioniert wie ein kleines emotionales Instrument: Sie erkennt Wörter, Rhythmus und Energie deines Textes und erzeugt daraus eine Palette und ein kurzes Stück mit Glocken, Puls und Luft.</p>
+
+            <section class="surface writer">
+                <textarea id="eingabe" spellcheck="true" placeholder="Heute ist mir etwas passiert..."></textarea>
+                <div class="controls">
+                    <button class="primary" id="play" type="button">Anhören</button>
+                    <button id="clear" type="button">Leeren</button>
+                    <button id="sample" type="button">Beispiel testen</button>
+                    <span class="hint" id="stats">0 Wörter</span>
+                </div>
+            </section>
+        </section>
+
+        <section class="visual-column">
+            <div class="question-loop" aria-hidden="true">
+                <span id="questionPrompt">Was ist heute passiert?</span>
+            </div>
+            <aside class="surface visualizer" aria-label="Generierte Visualisierung">
+                <div class="orb one pulse"></div>
+                <div class="orb two pulse"></div>
+                <div class="orb three pulse"></div>
+                <div class="meter surface">
+                    <div class="mood">
+                        <strong id="mood">Helles Neutral</strong>
+                        <span id="key">A-Dur · 84 bpm</span>
+                    </div>
+                    <div class="palette" id="palette"></div>
+                    <div class="score" id="score"></div>
+                </div>
+            </aside>
+        </section>
+        
+        <div class="datenschutz">   
+                <p>Deine Eingabe bleibt nur auf deinem Gerät und wird nicht gespeichert. Diese Seite ersetzt keine Therapie, sondern hilft beim Nachdenken.</p>
+        </div>
+    </main>
+
+    <div class="dialog-backdrop" id="deleteDialog" role="dialog" aria-modal="true" aria-labelledby="deleteDialogTitle">
+        <div class="dialog surface">
+            <strong id="deleteDialogTitle">Eintrag wirklich löschen?</strong>
+            <p>Diese Aktion kann nicht rückgängig gemacht werden.</p>
+            <div class="dialog-actions">
+                <button id="cancelDelete" type="button">Abbrechen</button>
+                <button class="primary" id="confirmDelete" type="button">Löschen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
